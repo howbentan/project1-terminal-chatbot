@@ -11,13 +11,10 @@ while True:
     if question == "quit":
         break
 
-    
 
     else:
         history.append({"type": "user_input", "content":[{"type": "text", "text": question}]})
         try: 
-            if question == "crash":
-                raise Exception("Pretend the internet died")
             reply = client.interactions.create(
                 model = "gemini-3.5-flash-lite",
                 input = history,
