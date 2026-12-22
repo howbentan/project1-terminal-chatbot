@@ -4,9 +4,27 @@ from google import genai
 load_dotenv()
 client = genai.Client()
 
-question = "Explain Muay Thai in one sentence."
-reply = client.interactions.create(
-    model = "gemini-3.5-flash-lite",
-    input = question,
-)
-print(reply.output_text)
+history = []
+
+while True: 
+    question = input("You: ")
+    if question == "quit":
+        break
+
+    
+
+    else:
+        history.append({"type": "user_input", "content":[{"type": "text", "text": question}]})
+        reply = client.interactions.create(
+            model = "gemini-3.5-flash-lite",
+            input = history,
+            store = False
+        )
+
+        print(f"AI: {reply.output_text}")
+
+        for step in reply.steps:
+            history.append(step.model_dump())
+
+        print(f"Pages in notebook: {len(history)}")
+
