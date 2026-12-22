@@ -15,12 +15,20 @@ while True:
 
     else:
         history.append({"type": "user_input", "content":[{"type": "text", "text": question}]})
-        reply = client.interactions.create(
-            model = "gemini-3.5-flash-lite",
-            input = history,
-            store = False
-        )
+        try: 
+            if question == "crash":
+                raise Exception("Pretend the internet died")
+            reply = client.interactions.create(
+                model = "gemini-3.5-flash-lite",
+                input = history,
+                store = False
+            )
 
+            
+        except Exception as error:
+            print(f"Something went wrong: {error}")
+            history.pop()
+            continue
         print(f"AI: {reply.output_text}")
 
         for step in reply.steps:
