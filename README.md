@@ -15,4 +15,4 @@ We have called the Gemini API key to allow us to talk to the chatbot in VSCode. 
 the append history line was placed below the raise Exception line prior to the fix, that would cause the program to crash, as if i were to enter crash when i start chatbot.py. it would require the program to pop and remove the latest notebook straight away before loading any into the notebook, therefore it woudl crash. Therefore, by allowing the history to be appended first before popping it, there would be pages to be appended, thus no crash.
 
 ## What I would add next
-Since the last few pages would serve better use instead of the starting ones, i would want to add the last few pages word by plus as well as a summary for the old ones instead, like a sliding window, and even save the chat to a file so it survives the quit function in the chatbot. 
+Nothing, everything is built thus far

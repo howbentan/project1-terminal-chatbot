@@ -1,10 +1,15 @@
 from dotenv import load_dotenv
 from google import genai
+import json
 
 load_dotenv()
 client = genai.Client()
 
-history = []
+try:
+    with open("history.json") as f:
+        history = json.load(f)
+except FileNotFoundError:
+    history = []
 limit = 30
 
 while True: 
@@ -46,5 +51,6 @@ while True:
             except Exception as error:
                 print(f"Something went wrong while summarizing:{error}")
 
-
+        with open("history.json", "w") as f:
+            json.dump(history,f, indent = 2)
 
